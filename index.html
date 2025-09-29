@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal - Events & Profiles</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap"></i> Student Portal</h1>
+            <nav>
+                <button id="eventsTab" class="nav-btn active">
+                    <i class="fas fa-calendar"></i> Events
+                </button>
+                <button id="studentsTab" class="nav-btn">
+                    <i class="fas fa-users"></i> Students
+                </button>
+                <button id="addDataBtn" class="nav-btn add-btn">
+                    <i class="fas fa-plus"></i> Add Data
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- Events Section -->
+            <section id="eventsSection" class="section active">
+                <div class="section-header">
+                    <h2><i class="fas fa-calendar-alt"></i> Upcoming Events</h2>
+                    <div class="search-bar">
+                        <input type="text" id="eventSearch" placeholder="Search events...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div id="eventsContainer" class="events-grid">
+                    <!-- Events will be dynamically rendered here -->
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="studentsSection" class="section">
+                <div class="section-header">
+                    <h2><i class="fas fa-user-graduate"></i> Student Profiles</h2>
+                    <div class="search-bar">
+                        <input type="text" id="studentSearch" placeholder="Search students...">
+                        <i class="fas fa-search"></i>
+                    </div>
+                </div>
+                <div id="studentsContainer" class="students-grid">
+                    <!-- Students will be dynamically rendered here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for Adding Data -->
+    <div id="addDataModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3 id="modalTitle">Add New Data</h3>
+            
+            <div class="modal-tabs">
+                <button id="addEventTab" class="modal-tab-btn active">Add Event</button>
+                <button id="addStudentTab" class="modal-tab-btn">Add Student</button>
+            </div>
+
+            <!-- Add Event Form -->
+            <form id="addEventForm" class="modal-form active">
+                <div class="form-group">
+                    <label for="eventTitle">Event Title:</label>
+                    <input type="text" id="eventTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDate">Date:</label>
+                    <input type="date" id="eventDate" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventTime">Time:</label>
+                    <input type="time" id="eventTime" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventLocation">Location:</label>
+                    <input type="text" id="eventLocation" required>
+                </div>
+                <div class="form-group">
+                    <label for="eventDescription">Description:</label>
+                    <textarea id="eventDescription" rows="4"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="eventCategory">Category:</label>
+                    <select id="eventCategory">
+                        <option value="academic">Academic</option>
+                        <option value="sports">Sports</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="workshop">Workshop</option>
+                        <option value="social">Social</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">Add Event</button>
+            </form>
+
+            <!-- Add Student Form -->
+            <form id="addStudentForm" class="modal-form">
+                <div class="form-group">
+                    <label for="studentName">Full Name:</label>
+                    <input type="text" id="studentName" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentId">Student ID:</label>
+                    <input type="text" id="studentId" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentEmail">Email:</label>
+                    <input type="email" id="studentEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentMajor">Major:</label>
+                    <input type="text" id="studentMajor" required>
+                </div>
+                <div class="form-group">
+                    <label for="studentYear">Year:</label>
+                    <select id="studentYear">
+                        <option value="freshman">Freshman</option>
+                        <option value="sophomore">Sophomore</option>
+                        <option value="junior">Junior</option>
+                        <option value="senior">Senior</option>
+                        <option value="graduate">Graduate</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="studentGPA">GPA:</label>
+                    <input type="number" id="studentGPA" step="0.01" min="0" max="4.0">
+                </div>
+                <div class="form-group">
+                    <label for="studentPhone">Phone:</label>
+                    <input type="tel" id="studentPhone">
+                </div>
+                <button type="submit" class="submit-btn">Add Student</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JSON Display Modal -->
+    <div id="jsonModal" class="modal">
+        <div class="modal-content json-modal">
+            <span class="close">&times;</span>
+            <h3>Data in JSON Format</h3>
+            <div class="json-tabs">
+                <button id="eventsJsonTab" class="json-tab-btn active">Events JSON</button>
+                <button id="studentsJsonTab" class="json-tab-btn">Students JSON</button>
+            </div>
+            <pre id="jsonDisplay" class="json-display"></pre>
+            <button id="copyJsonBtn" class="copy-btn">
+                <i class="fas fa-copy"></i> Copy JSON
+            </button>
+        </div>
+    </div>
+
+    <!-- Footer with JSON Display Button -->
+    <footer class="footer">
+        <div class="container">
+            <button id="showJsonBtn" class="json-btn">
+                <i class="fas fa-code"></i> View JSON Data
+            </button>
+            <p>&copy; 2025 Student Portal. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

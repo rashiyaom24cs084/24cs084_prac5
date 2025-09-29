@@ -1,0 +1,44 @@
+{
+  "name": "student-portal-events-profiles",
+  "version": "1.0.0",
+  "description": "A portal feature that displays events list and student profiles using object arrays and JSON parsing",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=/",
+    "build": "echo 'No build step required for vanilla JS project'",
+    "test": "echo 'Tests can be added using Jest or similar framework'"
+  },
+  "keywords": [
+    "javascript",
+    "dom-manipulation",
+    "json-parsing",
+    "object-arrays",
+    "student-portal",
+    "events-management",
+    "responsive-design",
+    "vanilla-js"
+  ],
+  "author": "Developer",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/student-portal-events-profiles.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/student-portal-events-profiles/issues"
+  },
+  "homepage": "https://github.com/username/student-portal-events-profiles#readme",
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ],
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
